@@ -1,4 +1,5 @@
-#!/bin/bash  # This line tells the system to run the script using Bash
+#!/bin/bash
+# This line tells the system to run the script using Bash
 
 filename=$1  # Store the first command-line argument as the filename
 
@@ -33,7 +34,7 @@ while true; do
             # Display the extracted Email addresses
             grep -E -o "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" "$filename" || echo "⚠️ No emails found."
             echo "----------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         2)
             echo "📞 Extracting phone numbers..."
@@ -43,7 +44,7 @@ while true; do
             # Display the extracted phone numbers
             grep -E -o "\+?[0-9]{2,3}[- ]?[0-9]{2,3}[- ]?[0-9]{4,}" "$filename" || echo "⚠️ No phone numbers found."
             echo "----------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         3)
             # Ask the user for a keyword to search
@@ -54,7 +55,7 @@ while true; do
             # Find all lines that contain the word (case-insensitive) 
             grep -i "$WORD" "$filename" || echo "⚠️ No matching lines found."
             echo "----------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         4)
             echo "👋 Exiting Data Extraction. Goodbye!"  # Farewell message
@@ -62,7 +63,7 @@ while true; do
             ;;
         *)
             echo "❌ Invalid option. Please choose between 1 and 4."  # Handle invalid inputs
-            read -p "🔁 Press Enter to try again..." dummy
+            read -p "🔁 Press Enter to try again..." _
             ;;
     esac
 done

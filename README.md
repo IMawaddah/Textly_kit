@@ -52,8 +52,17 @@ Choose a tool from the main menu, enter the path of a text file, and follow the 
 │   ├── analyze_text.sh     # Word and line counting
 │   ├── clean_text.sh       # Text cleaning
 │   └── extract_data.sh     # Email, phone and keyword extraction
-└── samples/                # Example input files
+├── samples/                # Example input files
+└── tests/run_tests.sh      # Automated tests for every tool
 ```
+
+## Tests
+
+```bash
+bash tests/run_tests.sh
+```
+
+The script feeds menu choices to each tool and checks the results against the sample files. GitHub Actions runs it, together with [ShellCheck](https://www.shellcheck.net/), on every push.
 
 ## Contributors
 

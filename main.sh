@@ -1,4 +1,5 @@
-#!/bin/bash  # Tells the system to interpret the script using Bash
+#!/bin/bash
+# Tells the system to interpret the script using Bash
 
 # Infinite loop to keep showing the menu until the user exits
 while true; do
@@ -24,21 +25,21 @@ while true; do
             [[ -z "$filename" ]] && continue
             # Run the text analysis script with the file path as an argument
             bash tools/analyze_text.sh "$filename"
-            read -p "🔁 Press Enter to return to the main menu..." dummy
+            read -p "🔁 Press Enter to return to the main menu..." _
             ;;
         2)
             # Prompt for a file path for cleaning
             read -p "📂 Enter the file path to clean: " filename
             [[ -z "$filename" ]] && continue
             bash tools/clean_text.sh "$filename"
-            read -p "🔁 Press Enter to return to the main menu..." dummy
+            read -p "🔁 Press Enter to return to the main menu..." _
             ;;
         3)
             # Prompt for a file path for data extraction
             read -p "📂 Enter the file path to extract from: " filename
             [[ -z "$filename" ]] && continue
             bash tools/extract_data.sh "$filename"
-            read -p "🔁 Press Enter to return to the main menu..." dummy
+            read -p "🔁 Press Enter to return to the main menu..." _
             ;;
         4)
             # Exit the loop and display a goodbye message
@@ -48,7 +49,7 @@ while true; do
         *)
             # Handle invalid menu options
             echo "❌ Invalid option! Please select a number between 1 and 4."
-            read -p "🔁 Press Enter to try again..." dummy
+            read -p "🔁 Press Enter to try again..." _
             ;;
     esac
 done

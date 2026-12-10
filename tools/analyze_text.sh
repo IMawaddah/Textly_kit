@@ -1,4 +1,5 @@
-#!/bin/bash  # Tell the system to execute this script with Bash
+#!/bin/bash
+# Tell the system to execute this script with Bash
 
 filename=$1  # Get the first argument (the file path)
 
@@ -29,7 +30,7 @@ while true; do
             echo "🧮 Total Word Count:"
             wc -w < "$filename"
             echo "------------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
 
         2)
@@ -38,14 +39,14 @@ while true; do
             COUNT=$(grep -o -i "\\b$WORD\\b" "$filename" | wc -l)  # Case-insensitive match
             echo "📌 The word '$WORD' occurred $COUNT times."
             echo "------------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         3)
             # Option 3: Count number of lines in the file
             echo "📏 Total Line Count:"
             wc -l < "$filename"
             echo "------------------------------"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         4)
             # Option 4: Exit the script
@@ -55,7 +56,7 @@ while true; do
         *)
             # Handle invalid input
             echo "⚠️ Invalid option. Please enter a number between 1 and 5."
-            read -p "🔁 Press Enter to try again..." dummy
+            read -p "🔁 Press Enter to try again..." _
             ;;
     esac
 done

@@ -1,4 +1,5 @@
-#!/bin/bash  # Tell the system to use Bash to interpret this script
+#!/bin/bash
+# Tell the system to use Bash to interpret this script
 
 filename=$1  # Get the filename from the first command-line argument
 
@@ -31,7 +32,7 @@ while true; do
             echo "✅ Special characters removed from the file."
             echo "📄 Updated content:"
             cat "$filename"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         2)
             # Delete all empty lines or lines that contain only spaces/tabs
@@ -39,7 +40,7 @@ while true; do
             echo "✅ Empty lines removed from the file."
             echo "📄 Updated content:"
             cat "$filename"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         3)
             # Convert all uppercase letters to lowercase safely
@@ -47,7 +48,7 @@ while true; do
             echo "✅ All text converted to lowercase."
             echo "📄 Updated content:"
             cat "$filename"
-            read -p "🔁 Press Enter to return to the menu..." dummy
+            read -p "🔁 Press Enter to return to the menu..." _
             ;;
         4)
             # Exit the script with a goodbye message
@@ -57,7 +58,7 @@ while true; do
         *)
             # Handle invalid input
             echo "⚠ Invalid option. Please choose a number between 1 and 4."
-            read -p "🔁 Press Enter to try again..." dummy
+            read -p "🔁 Press Enter to try again..." _
             ;;
     esac
 
