@@ -1,7 +1,7 @@
 #!/bin/bash
 # Feeds menu choices to each tool and checks the output against the sample files.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 fails=0
 check() {  # check <description> <expected substring> <actual output>
